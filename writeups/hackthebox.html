@@ -21,9 +21,81 @@
                 <span class="badge badge-htb">HTB</span>
                 <h1 class="page-title">HackTheBox</h1>
             </div>
-            <p class="page-subtitle">19 entries · web / linux</p>
+            <p class="page-subtitle">28 entries · web / linux / windows</p>
 
             <ul class="machine-rows">
+                <li class="machine-row" data-tags="path traversal file read,download.php,hmailserver.ini md5 administrator hash,mailbox credential reuse (administrator@mailing.htb),swaks,cve-2024-21413,monikerlink ntlm leak via html email,netntlmv2 crack,evil-winrm,cve-2023-2255,libreoffice malicious .odt,scheduled task opening documents as localadmin,web,windows">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/mailing.html">Mailing</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-12-02</span>
+                    </div>
+                    <p class="machine-desc">A path traversal in download.php reads hMailServer.ini, and its unsalted MD5 administrator hash cracks to the password of administrator@mailing.htb. Sending maya an HTML email with a CVE-2024-21413 MonikerLink leaks her NetNTLMv2 hash, which cracks for WinRM, and a malicious CVE-2023-2255 .odt dropped in "Important Documents" is opened by localadmin's scheduled task and adds maya to Administradores.</p>
+                </li>
+                <li class="machine-row" data-tags="strcmp type juggling auth bypass (password[]),lfi via substring check,php include path normalization,phpliteadmin 1.9 brute force (hydra),phpliteadmin 1.9 php code injection (edb 24044),lfi include of sqlite db for rce,ssh key hidden in png (appended tar),chkrootkit 0.49 local privesc,cve-2014-0476,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/nineveh.html">Nineveh</a>
+                        <span class="diff diff-medium">medium</span>
+                        <span class="machine-date">2026-12-01</span>
+                    </div>
+                    <p class="machine-desc">Sending password[] makes strcmp() return NULL and bypasses the /department login, and the notes parameter of manage.php is an include() LFI. phpLiteAdmin 1.9 falls to a hydra brute force, and a shell.php database with a PHP default value, included through the LFI, gives a shell as www-data. An SSH key for amrois is hidden in a tar archive appended to a PNG in secure_notes, and a root cron running chkrootkit 0.49 (CVE-2014-0476) executes /tmp/update for root.</p>
+                </li>
+                <li class="machine-row" data-tags="snmp,snmp public community,hrswrunparameters credential leak,ssh port forward,pandora fms,sqli,session hijack,cve-2021-32099,file upload rce,cve-2020-5844,mpm-itk seccomp,suid,path hijack,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/pandora.html">Pandora</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-12-01</span>
+                    </div>
+                    <p class="machine-desc">The SNMP public community leaks daniel's password through process arguments, giving SSH and a tunnel to an internal Pandora FMS, where a pre-auth SQLi in chart_generator.php (CVE-2021-32099) forges an admin session and an admin file upload (CVE-2020-5844) gives a shell as matt. Root comes from a PATH hijack of the relative tar call in the SUID pandora_backup, which only works from a clean SSH session because the mpm-itk seccomp filter blocks it from the web shell.</p>
+                </li>
+                <li class="machine-row" data-tags="exposed phpbash web shell in /dev,sudo -u scriptmanager (nopasswd: all),root cron running writable /scripts/*.py,suid bash via cron,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/bashed.html">Bashed</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-12-01</span>
+                    </div>
+                    <p class="machine-desc">Arrexel's own phpbash web shell is left exposed at /dev/phpbash.php for command execution as www-data, a sudo rule lets www-data run anything as scriptmanager, and a root cron executing the writable /scripts/test.py makes bash SUID for root.</p>
+                </li>
+                <li class="machine-row" data-tags="exposed magento app/etc/local.xml,magento shoplift sqli admin creation (supee-5344 / cve-2015-1397),magento ce &lt; 1.9.0.1 authenticated rce (dashboard tunnel unserialize),php object injection pop chain,sudo vi /var/www/html/* (gtfobins),cve-2015-1397,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/swagshop.html">SwagShop</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-11-29</span>
+                    </div>
+                    <p class="machine-desc">An unpatched Magento 1.9.0.0 store falls to Shoplift (SUPEE-5344), whose auth bypass plus SQL injection inserts a new admin user. The install date leaked by the exposed app/etc/local.xml signs a malicious unserialize payload for the dashboard tunnel action for RCE as www-data, and a sudo vi /var/www/html/* rule escapes to a root shell.</p>
+                </li>
+                <li class="machine-row" data-tags="exposed /backup/backup.tar source leak,file upload bypass,png magic bytes,double extension .php.png,cron command injection via filename,check_attack.php,sudo changename.sh,ifcfg network-scripts injection,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/networked.html">Networked</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-11-24</span>
+                    </div>
+                    <p class="machine-desc">An exposed /backup/backup.tar leaks the upload source, whose magic-byte and suffix-only checks let a PNG-headed .php.png run as PHP for RCE as apache. guly's cron check_attack.php passes upload filenames straight into exec() for a shell as guly, and a sudo changename.sh writes an ifcfg file that ifup sources, so a space in NAME runs /bin/bash as root.</p>
+                </li>
+                <li class="machine-row" data-tags="opennetadmin 18.1.1 rce,xajax ping command injection,database_settings.inc.php credential leak,password reuse,internal vhost via ssh local port forward,unsalted sha-512 cracking,encrypted ssh key cracking (ssh2john),sudo nano (gtfobins),web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/openadmin.html">OpenAdmin</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-10-27</span>
+                    </div>
+                    <p class="machine-desc">OpenNetAdmin 18.1.1 passes the xajax ping ip parameter straight into shell_exec for unauthenticated RCE as www-data, the ONA database password is reused by jimmy for SSH, a localhost-only internal site prints joanna's encrypted SSH key whose passphrase cracks with ssh2john, and sudo nano /opt/priv escapes to root.</p>
+                </li>
+                <li class="machine-row" data-tags="pdf metadata version fingerprinting,pdfkit 0.8.6 command injection (cve-2022-25765),bundler config credential leak,sudo ruby script with relative yaml path,ruby yaml.load deserialization (gem::requirement gadget chain),cve-2022-25765,web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/precious.html">Precious</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-10-22</span>
+                    </div>
+                    <p class="machine-desc">The PDF returned by a URL-to-PDF converter reveals pdfkit 0.8.6, whose command injection (CVE-2022-25765) gives a shell as ruby, henry's password sits in ~/.bundle/config, and a sudo Ruby script that YAML.loads dependencies.yml by relative path is fed a Gem::Requirement deserialization gadget to make bash SUID root.</p>
+                </li>
+                <li class="machine-row" data-tags="tiny file manager default creds,unrestricted php upload,time-based blind sqli over websocket,sqlmap websocket middleware,credential reuse for ssh,doas dstat plugin (gtfobins),web,linux">
+                    <div class="machine-head">
+                        <a class="machine-name" href="htb/soccer.html">Soccer</a>
+                        <span class="diff diff-easy">easy</span>
+                        <span class="machine-date">2026-10-19</span>
+                    </div>
+                    <p class="machine-desc">Tiny File Manager's default admin login allows a PHP webshell upload for a shell as www-data, a WebSocket ticket check on soc-player.soccer.htb has a time-based blind SQLi that sqlmap dumps through an HTTP-to-WebSocket middleware for player's SSH password, and a doas rule for dstat loads a malicious plugin as root.</p>
+                </li>
                 <li class="machine-row" data-tags="exposed /dev/.git source leak,git-dumper,.htaccess header-gated vhost (special-dev: only4dev),php filter chain lfi to rce,synacktiv filter chain,disable_functions bypass via proc_open,python2 input() code injection,suid binary,sudo easy_install setup.py (gtfobins),web,linux">
                     <div class="machine-head">
                         <a class="machine-name" href="htb/updown.html">UpDown</a>
